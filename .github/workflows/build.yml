@@ -1,0 +1,38 @@
+name: Build Windows (x64 & x86)
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x64, x86]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build & Publish (${{ matrix.arch }})
+        shell: pwsh
+        run: |
+          $arch = "${{ matrix.arch }}"
+          $rid  = "win-$arch"
+          $outApp = "publish/$rid/dist/app"
+          $outV2  = "publish/$rid/dist/v2"
+          foreach ($p in 'src/Itachi.Shell', 'src/Itachi.Service', 'src/Itachi.Cli', 'src/Itachi.Control') {
+            dotnet publish $p -c Release -r $rid -p:Platform=$arch --self-contained false --nologo -v q -o $outApp
+            if ($LASTEXITCODE) { throw "Failed building $p ($rid)" }
+          }
+          dotnet publish src/Itachi.Spatial -c Release -r $rid -p:Platform=$arch --self-contained false --nologo -v q -o $outV2
+          if ($LASTEXITCODE) { throw "Failed building Itachi.Spatial ($rid)" }
+          Copy-Item -Recurse assets, Start-JARVIS.cmd, Start-JARVIS-LowEnd.cmd, setup.ps1 "publish/$rid/"
+
+      - name: Upload Artifact (${{ matrix.arch }})
+        uses: actions/upload-artifact@v4
+        with:
+          name: JARVIS-ULTRIX-win-${{ matrix.arch }}
+          path: publish/win-${{ matrix.arch }}
