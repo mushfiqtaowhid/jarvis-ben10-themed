@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#0b2d14"/>
+      <stop offset="55%" stop-color="#041208"/>
+      <stop offset="100%" stop-color="#010603"/>
+    </radialGradient>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ecffef"/>
+      <stop offset="30%" stop-color="#19fa42"/>
+      <stop offset="78%" stop-color="#0ec42f" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#044711" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#eaffed"/>
+      <stop offset="50%" stop-color="#4aff6e"/>
+      <stop offset="100%" stop-color="#eaffed"/>
+    </linearGradient>
+    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#19fa42" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#19fa42" stop-opacity="0.9"/>
+      <stop offset="75%" stop-color="#5cff1a" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#19fa42" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="neon" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#19fa42" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="320" rx="18" fill="url(#bgGlow)"/>
+  <rect width="1200" height="320" rx="18" fill="url(#grid)"/>
+  <rect x="2" y="2" width="1196" height="316" rx="16" fill="none" stroke="#19fa42" stroke-opacity="0.35" stroke-width="2"/>
+
+  <!-- Corner HUD brackets -->
+  <g stroke="#19fa42" stroke-width="2.5" fill="none" opacity="0.8">
+    <path d="M 28 60 L 28 28 L 60 28"/>
+    <path d="M 1140 28 L 1172 28 L 1172 60"/>
+    <path d="M 28 260 L 28 292 L 60 292"/>
+    <path d="M 1140 292 L 1172 292 L 1172 260"/>
+  </g>
+
+  <!-- Animated Ultimatrix Core on left -->
+  <g transform="translate(210,160)">
+    <circle r="128" fill="url(#coreGlow)" opacity="0.45">
+      <animate attributeName="opacity" values="0.35;0.65;0.35" dur="3.4s" repeatCount="indefinite"/>
+    </circle>
+    <!-- Rotating outer segmented arc -->
+    <g>
+      <circle r="106" fill="none" stroke="#19fa42" stroke-width="2" stroke-dasharray="48 18" opacity="0.75"/>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/>
+    </g>
+    <!-- Counter-rotating tick ring -->
+    <g>
+      <circle r="96" fill="none" stroke="#75ff8f" stroke-width="5" stroke-dasharray="3 12" opacity="0.65"/>
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="28s" repeatCount="indefinite"/>
+    </g>
+    <!-- 4 Ultimatrix evolution prongs -->
+    <g filter="url(#neon)">
+      <g transform="rotate(45)">
+        <polygon points="88,0 56,-14 48,0 56,14" fill="#08160c" stroke="#5cff1a" stroke-width="2.2"/>
+        <line x1="58" y1="0" x2="78" y2="0" stroke="#5cff1a" stroke-width="2.8"/>
+      </g>
+      <g transform="rotate(135)">
+        <polygon points="88,0 56,-14 48,0 56,14" fill="#08160c" stroke="#5cff1a" stroke-width="2.2"/>
+        <line x1="58" y1="0" x2="78" y2="0" stroke="#5cff1a" stroke-width="2.8"/>
+      </g>
+      <g transform="rotate(225)">
+        <polygon points="88,0 56,-14 48,0 56,14" fill="#08160c" stroke="#5cff1a" stroke-width="2.2"/>
+        <line x1="58" y1="0" x2="78" y2="0" stroke="#5cff1a" stroke-width="2.8"/>
+      </g>
+      <g transform="rotate(315)">
+        <polygon points="88,0 56,-14 48,0 56,14" fill="#08160c" stroke="#5cff1a" stroke-width="2.2"/>
+        <line x1="58" y1="0" x2="78" y2="0" stroke="#5cff1a" stroke-width="2.8"/>
+      </g>
+    </g>
+    <!-- Housing & Hourglass Dial -->
+    <circle r="68" fill="#071209" stroke="#19fa42" stroke-width="3"/>
+    <circle r="54" fill="#19fa42" filter="url(#neon)">
+      <animate attributeName="opacity" values="0.82;1;0.82" dur="2.8s" repeatCount="indefinite"/>
+    </circle>
+    <clipPath id="dialClip"><circle r="54"/></clipPath>
+    <g clip-path="url(#dialClip)">
+      <polygon points="-62,-62 -7,0 -62,62" fill="#050c07" stroke="#75ff8f" stroke-width="1.6"/>
+      <polygon points="62,-62 7,0 62,62" fill="#050c07" stroke="#75ff8f" stroke-width="1.6"/>
+    </g>
+    <ellipse cx="-16" cy="-22" rx="22" ry="7" transform="rotate(-28 -16 -22)" fill="#eaffed" opacity="0.32"/>
+  </g>
+
+  <!-- Title & Tagline -->
+  <g transform="translate(385, 118)">
+    <text x="0" y="-26" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="6" fill="#75ff8f" opacity="0.9">
+      OMNITRIX &amp; ULTIMATRIX EDITION · WINDOWS 10 / 11
+    </text>
+    <text x="0" y="38" font-family="Segoe UI, system-ui, sans-serif" font-size="78" font-weight="900" letter-spacing="6" fill="url(#textGrad)" filter="url(#neon)">
+      JARVIS 10
+    </text>
+    <rect x="0" y="56" width="680" height="2.5" fill="url(#lineGrad)"/>
+    <text x="0" y="92" font-family="Segoe UI, system-ui, sans-serif" font-size="21" font-weight="400" fill="#d9ffe0" letter-spacing="0.8">
+      Personal AI Desktop Assistant · Voice, Vision &amp; Holographic Cockpit
+    </text>
+    <text x="0" y="128" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="600" fill="#5cff1a" letter-spacing="2.2">
+      LOW-END TO HIGH-END HARDWARE · x64 &amp; x86 · BY @MUSHFIQTAOWHID
+    </text>
+  </g>
+</svg>

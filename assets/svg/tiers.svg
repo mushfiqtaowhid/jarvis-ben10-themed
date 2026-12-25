@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 220" width="1000" height="220">
+  <defs>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b2812"/>
+      <stop offset="100%" stop-color="#041007"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="220" rx="14" fill="#020904" stroke="#19fa42" stroke-opacity="0.3" stroke-width="1.5"/>
+  <text x="500" y="34" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="4" fill="#75ff8f">JARVIS 10 · ADAPTIVE WINDOWS PERFORMANCE TIERS</text>
+
+  <!-- Low-End Card -->
+  <g transform="translate(30,54)">
+    <rect width="290" height="142" rx="10" fill="url(#cardBg)" stroke="#19fa42" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="20" y="32" font-family="Segoe UI, system-ui, sans-serif" font-size="17" font-weight="800" fill="#75ff8f">LOW-END · LITE</text>
+    <text x="20" y="54" font-family="Segoe UI, system-ui, sans-serif" font-size="12" fill="#b4f5c1">≤ 2 Cores · ≤ 4.5 GB RAM · Older GPUs</text>
+    <line x1="20" y1="68" x2="270" y2="68" stroke="#19fa42" stroke-opacity="0.25"/>
+    <text x="20" y="90" font-family="Segoe UI, system-ui, sans-serif" font-size="13" fill="#eaffed">• MSAA: Off (1×)  ·  Bloom: Off</text>
+    <text x="20" y="110" font-family="Segoe UI, system-ui, sans-serif" font-size="13" fill="#eaffed">• 30 FPS Cap · Fast 12-Step Shader</text>
+    <text x="20" y="130" font-family="Segoe UI, system-ui, sans-serif" font-size="13" fill="#5cff1a">• WARP Software Fallback Enabled</text>
+  </g>
+
+  <!-- Balanced Card -->
+  <g transform="translate(355,54)">
+    <rect width="290" height="142" rx="10" fill="url(#cardBg)" stroke="#19fa42" stroke-opacity="0.7" stroke-width="1.8"/>
+    <text x="20" y="32" font-family="Segoe UI, system-ui, sans-serif" font-size="17" font-weight="800" fill="#19fa42">BALANCED · MID</text>
+    <text x="20" y="54" font-family="Segoe UI, system-ui, sans-serif" font-size="12" fill="#b4f5c1">≤ 6 Cores · ≤ 9 GB RAM · Laptops</text>
+    <line x1="20" y1="68" x2="270" y2="68" stroke="#19fa42" stroke-opacity="0.35"/>
+    <text x="20" y="90" font-family="Segoe UI, system-ui, sans-serif" font-size="13" fill="#eaffed">• MSAA: 2×  ·  3-Pass Bloom</text>
+    <text x="20" y="110" font-family="Segoe UI, system-ui, sans-serif" font-size="13" fill="#eaffed">• 60 FPS Cap · Full 28-Step Shader</text>
+    <text x="20" y="130" font-family="Segoe UI, system-ui, sans-serif" font-size="13" fill="#5cff1a">• Cloud AI &amp; Lightweight Local Mode</text>
+  </g>
+
+  <!-- High-End Card -->
+  <g transform="translate(680,54)">
+    <rect width="290" height="142" rx="10" fill="url(#cardBg)" stroke="#5cff1a" stroke-width="2.2"/>
+    <text x="20" y="32" font-family="Segoe UI, system-ui, sans-serif" font-size="17" font-weight="800" fill="#5cff1a">ULTIMATE · HIGH</text>
+    <text x="20" y="54" font-family="Segoe UI, system-ui, sans-serif" font-size="12" fill="#b4f5c1">&gt; 6 Cores · &gt; 9 GB RAM · Gaming Rigs</text>
+    <line x1="20" y1="68" x2="270" y2="68" stroke="#5cff1a" stroke-opacity="0.45"/>
+    <text x="20" y="90" font-family="Segoe UI, system-ui, sans-serif" font-size="13" fill="#eaffed">• MSAA: 4×  ·  5-Pass HDR Bloom</text>
+    <text x="20" y="110" font-family="Segoe UI, system-ui, sans-serif" font-size="13" fill="#eaffed">• 120 FPS Cap · Full Raymarch + Blur</text>
+    <text x="20" y="130" font-family="Segoe UI, system-ui, sans-serif" font-size="13" fill="#b8ff7a">• Local GPU LLM &amp; Cloud AI Ready</text>
+  </g>
+</svg>

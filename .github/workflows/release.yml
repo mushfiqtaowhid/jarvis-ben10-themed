@@ -1,0 +1,67 @@
+name: Release Jarvis 10 Packages
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-packages:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x64, x86]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build & Zip Jarvis 10 (${{ matrix.arch }})
+        shell: pwsh
+        run: |
+          $arch = "${{ matrix.arch }}"
+          $rid  = "win-$arch"
+          $outDir = "publish/$rid"
+          $outApp = "$outDir/dist/app"
+          $outV2  = "$outDir/dist/v2"
+          foreach ($p in 'src/Itachi.Shell', 'src/Itachi.Service', 'src/Itachi.Cli', 'src/Itachi.Control') {
+            dotnet publish $p -c Release -r $rid -p:Platform=$arch --self-contained false --nologo -v q -o $outApp
+            if ($LASTEXITCODE) { throw "Failed building $p ($rid)" }
+          }
+          dotnet publish src/Itachi.Spatial -c Release -r $rid -p:Platform=$arch --self-contained false --nologo -v q -o $outV2
+          if ($LASTEXITCODE) { throw "Failed building Spatial HUD ($rid)" }
+          Copy-Item -Recurse assets, Start-Jarvis10.cmd, Start-Jarvis10-LowEnd.cmd, setup.ps1, README.md, LICENSE "$outDir/"
+          $zip = "Jarvis10-win-$arch.zip"
+          Compress-Archive -Path "$outDir/*" -DestinationPath $zip -Force
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+          "$hash  $zip" | Out-File -FilePath "SHA256-$arch.txt" -Encoding ascii
+
+      - name: Upload Build Output
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.arch }}
+          path: |
+            Jarvis10-win-${{ matrix.arch }}.zip
+            SHA256-${{ matrix.arch }}.txt
+
+  publish-release:
+    needs: build-packages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Combine Checksums & Publish GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p dist
+          cp artifacts/release-x64/*.zip artifacts/release-x86/*.zip dist/
+          cat artifacts/release-x64/SHA256-x64.txt artifacts/release-x86/SHA256-x86.txt > dist/SHA256SUMS.txt
+          TAG="${GITHUB_REF_NAME}"
+          if [[ "$TAG" != v* ]]; then TAG="v1.0.0"; fi
+          gh release upload "$TAG" dist/* --clobber || gh release create "$TAG" dist/* --title "Jarvis 10 $TAG — Omnitrix & Ultimatrix Edition" --generate-notes

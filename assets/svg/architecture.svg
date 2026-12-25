@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 175" width="1000" height="175">
+  <rect width="1000" height="175" rx="14" fill="#020904" stroke="#19fa42" stroke-opacity="0.3" stroke-width="1.5"/>
+  <text x="500" y="30" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="4" fill="#75ff8f">END-TO-END PIPELINE · JARVIS 10</text>
+  <g font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">
+    <!-- Node 1 -->
+    <rect x="28" y="54" width="154" height="86" rx="10" fill="#08210f" stroke="#19fa42" stroke-width="1.6"/>
+    <text x="105" y="88" font-size="14" font-weight="800" fill="#eaffed">🎙️ INPUT</text>
+    <text x="105" y="110" font-size="11.5" fill="#9ef7b0">Voice · Hotkey · Text</text>
+    <!-- Arrow -->
+    <path d="M188 97 L218 97" stroke="#5cff1a" stroke-width="2.5" marker-end="url(#a)"/>
+    <!-- Node 2 -->
+    <rect x="224" y="54" width="154" height="86" rx="10" fill="#08210f" stroke="#19fa42" stroke-width="1.6"/>
+    <text x="301" y="88" font-size="14" font-weight="800" fill="#eaffed">⚡ ROUTER</text>
+    <text x="301" y="110" font-size="11.5" fill="#9ef7b0">Fast Intents (&lt;50ms)</text>
+    <!-- Arrow -->
+    <path d="M384 97 L414 97" stroke="#5cff1a" stroke-width="2.5"/>
+    <!-- Node 3 -->
+    <rect x="420" y="54" width="160" height="86" rx="10" fill="#0c2f15" stroke="#5cff1a" stroke-width="2"/>
+    <text x="500" y="88" font-size="14" font-weight="800" fill="#5cff1a">🧠 AI CORTEX</text>
+    <text x="500" y="110" font-size="11.5" fill="#d9ffe0">Cloud or Local LLM</text>
+    <!-- Arrow -->
+    <path d="M586 97 L616 97" stroke="#5cff1a" stroke-width="2.5"/>
+    <!-- Node 4 -->
+    <rect x="622" y="54" width="154" height="86" rx="10" fill="#08210f" stroke="#19fa42" stroke-width="1.6"/>
+    <text x="699" y="88" font-size="14" font-weight="800" fill="#eaffed">🛡️ GUARDIAN</text>
+    <text x="699" y="110" font-size="11.5" fill="#9ef7b0">Confirm · Audit Log</text>
+    <!-- Arrow -->
+    <path d="M782 97 L812 97" stroke="#5cff1a" stroke-width="2.5"/>
+    <!-- Node 5 -->
+    <rect x="818" y="54" width="154" height="86" rx="10" fill="#08210f" stroke="#19fa42" stroke-width="1.6"/>
+    <text x="895" y="88" font-size="14" font-weight="800" fill="#eaffed">🟢 HUD CORE</text>
+    <text x="895" y="110" font-size="11.5" fill="#9ef7b0">Ultimatrix Overlay</text>
+  </g>
+</svg>

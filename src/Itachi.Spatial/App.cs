@@ -37,10 +37,10 @@ public sealed partial class App : IDisposable
     public App(string[] args)
     {
         _profile = RenderProfile.Detect(args); _forceWarp = RenderProfile.ForceWarp(args); _gpu = new(_forceWarp);
-        Log.Info($"JARVIS ULTRIX profile: {_profile.Summary}" + (_forceWarp ? " [WARP forced]" : ""));
+        Log.Info($"Jarvis 10 profile: {_profile.Summary}" + (_forceWarp ? " [WARP forced]" : ""));
         var s = Screen.Primary; _w = s.W; _h = s.H; _work = new RECT { Right = _w, Bottom = _h }; SystemParametersInfoW(0x30, 0, ref _work, 0);
         _live = !args.Contains("--alone"); _still = !Native.SystemParametersInfo(0x1042, 0, out var anim, 0) || anim == 0;
-        _hub = new(_gpu, "JARVIS ULTRIX hub", -10, -10, 1, 1, true) { OnMessage = Hub }; _canvas = new(_gpu, "JARVIS ULTRIX", s.X, s.Y, _w, _h, true);
+        _hub = new(_gpu, "Jarvis 10 hub", -10, -10, 1, 1, true) { OnMessage = Hub }; _canvas = new(_gpu, "Jarvis 10", s.X, s.Y, _w, _h, true);
         using var ready = new ManualResetEventSlim();
         _thread = new Thread(() =>
         {

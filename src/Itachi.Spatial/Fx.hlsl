@@ -1,4 +1,4 @@
-// JARVIS Ultimatrix Spatial Renderer (based on ITACHI MIT core).
+// Jarvis 10 Spatial Renderer — created by mushfiqtaowhid.
 // Ben 10 Omnitrix / Ultimatrix palette: display-referred and premultiplied for Windows DWM composition.
 // Units are pixels: x right, y down, z away from the viewer. z = 0 lands exactly on the pixel grid.
 // mood: x = evolution/ultimate blend (0 Omnitrix, 1 Ultimatrix), y = sweep highlight, z = albedo red overload (0 green, 1 red), w = eye distance

@@ -1,5 +1,5 @@
 @echo off
-title JARVIS ULTRIX (Auto Hardware Profile)
+title Jarvis 10 (Auto Hardware Profile)
 cd /d "%~dp0"
 if exist "dist\v2\ItachiSpatial.exe" (
     start "" "dist\v2\ItachiSpatial.exe" %*

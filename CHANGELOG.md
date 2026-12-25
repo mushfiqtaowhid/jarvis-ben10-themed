@@ -1,15 +1,14 @@
 # Changelog
 
-Versions follow [Semantic Versioning](https://semver.org).
+All notable changes to **Jarvis 10** by **mushfiqtaowhid** are documented here.
 
-## 0.9.0, December 2026
+## [1.0.0] - 2026-12-25
 
-First public version.
-
-- Talk or type in English, Hindi and Hinglish, with an optional wake word.
-- Day planning, reminders, memory, research with sources, and visual explanations.
-- Opens apps and files, controls media, and presses buttons in other windows, under a permission system with a full record and an emergency stop.
-- Choice of AI: Gemini, OpenAI, Anthropic, OpenRouter, Groq, any OpenAI-format server, or an offline model.
-- Offline voice, hearing and AI models, downloaded inside the app and checked before use.
-- Installer for Windows 11 and Windows 10 (version 2004 or newer). Not yet tested on a real Windows 10 PC.
-- An original eye design as an alternative to the default one.
+### Added
+- **Ben 10 Omnitrix & Ultimatrix 3D Core** — custom raymarched procedural hourglass dial transforming into the 4-spike Ultimatrix Evolution core.
+- **Albedo Red Overload Mode** — switchable crimson Ultimatrix overload mode under *Settings → Behaviour → Ultimatrix core mode*.
+- **Adaptive Windows Performance Tiers** — automatic hardware detection (`--low`, `--medium`, `--high`, `--warp`) supporting Windows 10 (1809+) and Windows 11 across `x64` and `x86`.
+- **Direct3D 11 Resilient Fallback Chain** — `Hardware FL 11_1 → 11_0 → 10_1 → 10_0 → WARP software renderer`.
+- **One-Click Setup & Launchers** — `setup.ps1`, `Start-Jarvis10.cmd`, and `Start-Jarvis10-LowEnd.cmd`.
+- **Automated Windows Builds & Releases** — GitHub Actions CI building and packaging both `win-x64` and `win-x86` releases with SHA-256 checksums.
+- **Custom Animated SVG Branding** — hero banner, section dividers, hardware tier cards, and architecture pipeline diagram.

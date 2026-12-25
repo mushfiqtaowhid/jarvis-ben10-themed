@@ -4,7 +4,7 @@ public enum PerformanceTier { Auto, Low, Medium, High }
 
 /// <summary>
 /// Scales rendering fidelity, MSAA, bloom, raymarch cost, and frame rate cap
-/// so JARVIS Ultimatrix runs smoothly from low-end integrated/older Windows PCs
+/// so Jarvis 10 runs smoothly from low-end integrated/older Windows PCs
 /// all the way up to high-end gaming rigs.
 /// </summary>
 public sealed record RenderProfile(

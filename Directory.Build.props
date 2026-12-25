@@ -11,8 +11,10 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <WarningsAsErrors>nullable</WarningsAsErrors>
     <Version>1.0.0</Version>
-    <Company>JARVIS ULTRIX</Company>
-    <Product>JARVIS Ultimatrix AI</Product>
+    <Authors>mushfiqtaowhid</Authors>
+    <Company>mushfiqtaowhid</Company>
+    <Product>Jarvis 10</Product>
+    <Description>Ben 10 Omnitrix &amp; Ultimatrix themed personal AI desktop assistant for Windows 10/11 (low-end to high-end)</Description>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
     <TieredPGO>false</TieredPGO>

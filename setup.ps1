@@ -1,4 +1,5 @@
-# JARVIS · ULTRIX Environment Setup & Build Script for Windows (10 1809+ & 11)
+# Jarvis 10 — Environment Setup & Build Script for Windows (10 1809+ & 11)
+# Created by mushfiqtaowhid
 # Supports low-end integrated/WARP PCs up to high-end NVIDIA/AMD gaming rigs.
 #   .\setup.ps1                                 auto-detect hardware tier, build, add Start Menu shortcut
 #   .\setup.ps1 -Tier low                       low-end mode (no MSAA, no bloom, 30 FPS, WARP software fallback)
@@ -27,9 +28,9 @@ $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $exe = Join-Path $root 'dist\v2\ItachiSpatial.exe'
 $links = @{
-    Menu    = Join-Path $MenuFolder 'JARVIS ULTRIX.lnk'
-    Desktop = Join-Path $DesktopFolder 'JARVIS ULTRIX.lnk'
-    Startup = Join-Path $StartupFolder 'JARVIS ULTRIX.lnk'
+    Menu    = Join-Path $MenuFolder 'Jarvis 10.lnk'
+    Desktop = Join-Path $DesktopFolder 'Jarvis 10.lnk'
+    Startup = Join-Path $StartupFolder 'Jarvis 10.lnk'
 }
 
 function Say($ok, $text) {
@@ -41,7 +42,7 @@ function Add-Link($path, $arguments = '') {
     $s.TargetPath = $exe
     $s.Arguments = $arguments
     $s.WorkingDirectory = Split-Path $exe
-    $s.Description = 'JARVIS ULTRIX (Ben 10 Ultimatrix AI Assistant)'
+    $s.Description = 'Jarvis 10 — Ben 10 Omnitrix & Ultimatrix AI Assistant'
     $s.Save()
     Say $true "shortcut: $path"
 }
@@ -54,7 +55,7 @@ if ($Remove) {
     return
 }
 
-Write-Host "=== JARVIS ULTRIX Environment Check ===" -ForegroundColor Green
+Write-Host "=== Jarvis 10 Environment Check ===" -ForegroundColor Green
 $build = [Environment]::OSVersion.Version.Build
 Say ($build -ge 17763) "Windows 10 (1809+) or Windows 11 (detected build $build)"
 
@@ -92,14 +93,14 @@ $tierArgs = switch ($Tier) {
 
 if (-not (Test-Path $exe)) {
     if (-not $sdk) {
-        throw 'JARVIS ULTRIX is not built yet, and building needs the .NET 10 SDK (https://dotnet.microsoft.com/download/dotnet/10.0).'
+        throw 'Jarvis 10 is not built yet, and building needs the .NET 10 SDK (https://dotnet.microsoft.com/download/dotnet/10.0).'
     }
     $rid = "win-$Arch"
     $publishArgs = @('-c', 'Release', '-r', $rid, '-p:Platform=' + $Arch, '--nologo', '-v', 'q')
     if ($SelfContained) { $publishArgs += @('--self-contained', 'true') }
     else { $publishArgs += @('--self-contained', 'false') }
 
-    Write-Host "Building JARVIS ULTRIX ($rid, tier: $Tier, self-contained: $SelfContained)..." -ForegroundColor Green
+    Write-Host "Building Jarvis 10 ($rid, tier: $Tier, self-contained: $SelfContained)..." -ForegroundColor Green
     foreach ($p in 'Itachi.Shell', 'Itachi.Service', 'Itachi.Cli', 'Itachi.Control') {
         dotnet publish (Join-Path $root "src\$p") @publishArgs -o (Join-Path $root 'dist\app')
         if ($LASTEXITCODE) { throw "Building $p failed." }
@@ -113,6 +114,6 @@ if ($Desktop) { Add-Link $links.Desktop $tierArgs }
 if ($StartWithWindows) { Add-Link $links.Startup "$tierArgs --quiet-start --rest".Trim() }
 
 Write-Host ""
-Write-Host "Ready! Launch JARVIS ULTRIX from Start Menu or Start-JARVIS.cmd." -ForegroundColor Green
-Write-Host "Low-end / older PC? Use Start-JARVIS-LowEnd.cmd (--low --warp)." -ForegroundColor Gray
+Write-Host "Ready! Launch Jarvis 10 from Start Menu or Start-Jarvis10.cmd." -ForegroundColor Green
+Write-Host "Low-end / older PC? Use Start-Jarvis10-LowEnd.cmd (--low --warp)." -ForegroundColor Gray
 Write-Host "Hotkeys: Ctrl+Alt+Space (type) | Ctrl+Alt+V (talk) | Ctrl+Alt+H (cockpit) | Ctrl+Alt+End (stop)" -ForegroundColor Gray
