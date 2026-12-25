@@ -8,33 +8,34 @@ using System.Windows.Media;
 
 namespace Itachi.Control;
 
-/// <summary>The few pieces this window is made of: words, hairlines and one accent. No boxes, no icons, no panels.</summary>
+/// <summary>Jarvis 10 Settings UI kit — Ben 10 Omnitrix / Ultimatrix emerald-obsidian theme.</summary>
 static class Kit
 {
-    public static readonly Brush Ground = B(0x0D, 0x0F, 0x11), Ice = B(0xF1, 0xF6, 0xF9), Mist = B(0xA9, 0xB0, 0xB5), Faint = B(0x80, 0x88, 0x8E), Line = B(0x23, 0x28, 0x2C), Signal = B(0x80, 0xDB, 0xED), Amber = B(0xF5, 0xB8, 0x5C), Good = B(0x8C, 0xD6, 0xA8);
-    public static readonly FontFamily Anek = new(new Uri("pack://application:,,,/"), "./#Anek Devanagari, ./#Anek, Segoe UI, Nirmala UI");
+    public static readonly Brush Ground = B(0x06, 0x11, 0x09), Ice = B(0xEC, 0xFF, 0xEF), Mist = B(0x9C, 0xC8, 0xA6), Faint = B(0x64, 0x91, 0x6F), Line = B(0x16, 0x35, 0x1E), Signal = B(0x19, 0xFA, 0x42), Amber = B(0xF5, 0xC8, 0x4C), Good = B(0x46, 0xFF, 0x8E);
+    // Crisp bundled Anek font with reliable Windows fallbacks so text never looks garbled or missing.
+    public static readonly FontFamily Anek = new(new Uri("pack://application:,,,/"), "./#Anek Devanagari, Segoe UI, Nirmala UI, Arial");
     static Brush B(byte r, byte g, byte b) { var x = new SolidColorBrush(Color.FromRgb(r, g, b)); x.Freeze(); return x; }
 
-    public static TextBlock Text(string s, double size = 16, Brush? ink = null, FontWeight? w = null) => new() { Text = s, FontSize = size, Foreground = ink ?? Ice, FontWeight = w ?? FontWeights.Normal, TextWrapping = TextWrapping.Wrap, LineHeight = size * 1.42, LineStackingStrategy = LineStackingStrategy.BlockLineHeight };
+    public static TextBlock Text(string s, double size = 16, Brush? ink = null, FontWeight? w = null) => new() { Text = s, FontSize = size, Foreground = ink ?? Ice, FontWeight = w ?? FontWeights.Normal, TextWrapping = TextWrapping.Wrap, LineHeight = size * 1.42, LineStackingStrategy = LineStackingStrategy.BlockLineHeight, FontFamily = Anek };
     public static StackPanel Stack(params UIElement[] c) { var s = new StackPanel(); foreach (var x in c) s.Children.Add(x); return s; }
     public static T Gap<T>(this T e, double l = 0, double t = 0, double r = 0, double b = 0) where T : FrameworkElement { e.Margin = new(l, t, r, b); return e; }
 
     static readonly ControlTemplate Bare = (ControlTemplate)XamlReader.Parse("""
         <ControlTemplate xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" TargetType="ButtonBase">
           <Border x:Name="b" Background="Transparent" BorderThickness="0,0,0,1" BorderBrush="Transparent" Padding="2,3"><ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/></Border>
-          <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#80DBED"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#80DBED"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".45"/></Trigger></ControlTemplate.Triggers>
+          <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#19FA42"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#5CFF1A"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".45"/></Trigger></ControlTemplate.Triggers>
         </ControlTemplate>
         """);
     static readonly ControlTemplate Under = (ControlTemplate)XamlReader.Parse("""
         <ControlTemplate xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" TargetType="Control">
-          <Border x:Name="b" Background="Transparent" BorderThickness="0,0,0,1" BorderBrush="#4B5359"><ScrollViewer x:Name="PART_ContentHost" Margin="0,4"/></Border>
-          <ControlTemplate.Triggers><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#80DBED"/></Trigger></ControlTemplate.Triggers>
+          <Border x:Name="b" Background="Transparent" BorderThickness="0,0,0,1" BorderBrush="#265432"><ScrollViewer x:Name="PART_ContentHost" Margin="0,4"/></Border>
+          <ControlTemplate.Triggers><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#19FA42"/></Trigger></ControlTemplate.Triggers>
         </ControlTemplate>
         """);
 
     public static readonly Style Thin = (Style)XamlReader.Parse("""
         <Style xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" TargetType="ScrollBar">
-          <Setter Property="Width" Value="10"/><Setter Property="MinWidth" Value="10"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar"><Track x:Name="PART_Track" IsDirectionReversed="True"><Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Border x:Name="t" Width="3" CornerRadius="1.5" Background="#3A4147"/><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="t" Property="Background" Value="#80DBED"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Thumb.Template></Thumb></Track.Thumb></Track></ControlTemplate></Setter.Value></Setter>
+          <Setter Property="Width" Value="10"/><Setter Property="MinWidth" Value="10"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar"><Track x:Name="PART_Track" IsDirectionReversed="True"><Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Border x:Name="t" Width="3" CornerRadius="1.5" Background="#1D4728"/><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="t" Property="Background" Value="#19FA42"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Thumb.Template></Thumb></Track.Thumb></Track></ControlTemplate></Setter.Value></Setter>
         </Style>
         """);
 
@@ -61,7 +62,6 @@ static class Kit
 
     public static FrameworkElement Field(string name, string now, Func<string, Task> set, double width = 260, bool secret = false)
     {
-        // An empty line doesn't look like something to type in, so it says so.
         var box = Box(name, now, set, width, secret); var hint = Text(secret ? "Paste here" : "Type here", 16, Faint); hint.HorizontalAlignment = secret ? HorizontalAlignment.Left : HorizontalAlignment.Right; hint.VerticalAlignment = VerticalAlignment.Center; hint.Margin = new(2, 0, 2, 0); hint.IsHitTestVisible = false;
         void Look() => hint.Visibility = (box is PasswordBox p ? p.Password.Length : ((TextBox)box).Text.Length) == 0 && !box.IsKeyboardFocusWithin ? Visibility.Visible : Visibility.Collapsed; if (box is PasswordBox q) q.PasswordChanged += (_, _) => Look(); else ((TextBox)box).TextChanged += (_, _) => Look(); box.IsKeyboardFocusWithinChanged += (_, _) => Look(); Look();
         return new Grid { Width = width, HorizontalAlignment = HorizontalAlignment.Right, Children = { box, hint } };
@@ -88,5 +88,5 @@ static class Kit
         if (right != null) { if (right is FrameworkElement f) { f.VerticalAlignment = VerticalAlignment.Top; f.Margin = new(0, right is TextBlock ? 13 : 10, 0, 10); } Grid.SetColumn(right, 1); g.Children.Add(right); }
         return new Border { Child = g, BorderBrush = Line, BorderThickness = new(0, 0, 0, 1) };
     }
-    public static TextBlock Head(string s) => Text(s, 23, Ice, FontWeights.Medium).Gap(t: 30, b: 6);
+    public static TextBlock Head(string s) => Text(s, 23, Signal, FontWeights.SemiBold).Gap(t: 30, b: 6);
 }

@@ -31,7 +31,7 @@ jobs:
           }
           dotnet publish src/Itachi.Spatial -c Release -r $rid -p:Platform=$arch --self-contained false --nologo -v q -o $outV2
           if ($LASTEXITCODE) { throw "Failed building Spatial HUD ($rid)" }
-          Copy-Item -Recurse assets, Start-Jarvis10.cmd, Start-Jarvis10-LowEnd.cmd, setup.ps1, README.md, LICENSE "$outDir/"
+          Copy-Item -Recurse assets, Start-Jarvis10.cmd, Start-Jarvis10-LowEnd.cmd, setup.ps1, README.md, GUIDE.md, LICENSE "$outDir/"
           Compress-Archive -Path "$outDir/*" -DestinationPath "Jarvis10-win-$arch.zip" -Force
 
       - name: Upload Package (${{ matrix.arch }})

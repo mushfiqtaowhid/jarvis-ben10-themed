@@ -27,8 +27,15 @@ public sealed class Words : IDisposable
     public Words(Engine e, string fonts)
     {
         _e = e; _dw = DWrite.DWriteCreateFactory<IDWriteFactory5>(); _f = D2D1.D2D1CreateFactory<ID2D1Factory1>(Vortice.Direct2D1.FactoryType.MultiThreaded); using var dx = e.D.QueryInterface<IDXGIDevice>(); _dev = _f.CreateDevice(dx); _dc = _dev.CreateDeviceContext();
-        using var b = _dw.CreateFontSetBuilder(); foreach (var n in new[] { "Oxanium.ttf", "Anek.ttf" }) using (var file = _dw.CreateFontFileReference(Path.Combine(fonts, n))) b.AddFontFile(file); using var set = b.CreateFontSet(); _fonts = _dw.CreateFontCollectionFromFontSet(set);
-        var names = Enumerable.Range(0, (int)_fonts.FontFamilyCount).Select(i => { using var f = _fonts.GetFontFamily((uint)i); return f.FamilyNames.GetString(0); }).ToArray(); _ox = names.First(n => n.Contains("Oxanium")); _anek = names.First(n => n.Contains("Anek")); using var system = _dw.GetSystemFontCollection(false); _icons = Environment.GetEnvironmentVariable("ITACHI_ICONS") != "old" && system.FindFamilyName(Fluent, out _) ? Fluent : Old; Log.Info($"type: {string.Join(", ", names)}, {_icons}");
+        using var b = _dw.CreateFontSetBuilder();
+        foreach (var n in new[] { "Oxanium.ttf", "Anek.ttf" }) { var fp = Path.Combine(fonts, n); if (File.Exists(fp)) using (var file = _dw.CreateFontFileReference(fp)) b.AddFontFile(file); }
+        using var set = b.CreateFontSet(); _fonts = _dw.CreateFontCollectionFromFontSet(set);
+        var names = Enumerable.Range(0, (int)_fonts.FontFamilyCount).Select(i => { using var f = _fonts.GetFontFamily((uint)i); return f.FamilyNames.GetString(0); }).ToArray();
+        _ox = names.FirstOrDefault(n => n.Contains("Oxanium", StringComparison.OrdinalIgnoreCase)) ?? "Segoe UI";
+        _anek = names.FirstOrDefault(n => n.Contains("Anek", StringComparison.OrdinalIgnoreCase)) ?? "Segoe UI";
+        using var system = _dw.GetSystemFontCollection(false);
+        _icons = Environment.GetEnvironmentVariable("ITACHI_ICONS") != "old" && system.FindFamilyName(Fluent, out _) ? Fluent : Old;
+        Log.Info($"type: {string.Join(", ", names.DefaultIfEmpty("Segoe UI"))}, {_icons}");
     }
 
     (string? Family, FontWeight W, FontStretch S, float Track, float Line, bool Caps) Spec(Role r) => r == Role.Icon ? (_icons, FontWeight.Normal, FontStretch.Normal, 0, 1, false) : (Type, r) switch
@@ -53,12 +60,13 @@ public sealed class Words : IDisposable
     (IDWriteTextLayout, float Size, float Line) Lay(string text, Role role, float size, float width, int lines, bool center, bool right)
     {
         var (fam, w, st, track, line, caps) = Spec(role); if (role == Role.Icon && _icons == Old) text = text.Replace('\uEEA0', '\uE7F1'); if (caps) text = text.ToUpperInvariant(); var sz = size * Super;
-        using var fmt = _dw.CreateTextFormat(fam!, fam == "Bahnschrift" || role == Role.Icon ? null : _fonts, w, FontStyle.Normal, st, sz, "en-us"); fmt.SetLineSpacing(LineSpacingMethod.Uniform, sz * line, sz * (line * .5f + .32f));
+        bool useSys = role == Role.Icon || fam == "Bahnschrift" || fam == "Segoe UI" || _fonts.FontFamilyCount == 0;
+        using var fmt = _dw.CreateTextFormat(fam!, useSys ? null : _fonts, w, FontStyle.Normal, st, sz, "en-us"); fmt.SetLineSpacing(LineSpacingMethod.Uniform, sz * line, sz * (line * .5f + .32f));
         var l = _dw.CreateTextLayout(text.Length == 0 ? " " : text, fmt, width * Super, lines > 0 ? sz * line * lines + 1 : 8000); l.WordWrapping = WordWrapping.Wrap; if (center) l.TextAlignment = TextAlignment.Center; else if (right) l.TextAlignment = TextAlignment.Trailing;
         if (lines > 0) { using var dots = _dw.CreateEllipsisTrimmingSign(fmt); l.SetTrimming(new Trimming { Granularity = TrimmingGranularity.Word }, dots); }
         if (role != Role.Icon && track != 0) using (var l1 = l.QueryInterface<IDWriteTextLayout1>()) l1.SetCharacterSpacing(0, track * sz, 0, new TextRange(0, (uint)text.Length));
-        // Hindi goes to Anek, whatever the direction: neither display face has Devanagari, and Windows' own choice would not match.
-        for (int i = 0; i < text.Length;) { if (text[i] is < '\u0900' or > '\u097F') { i++; continue; } int j = i; while (j < text.Length && (text[j] is >= '\u0900' and <= '\u097F' or ' ' or '\u200D' or '\u200C')) j++; var rg = new TextRange((uint)i, (uint)(j - i)); l.SetFontFamilyName(_anek, rg); l.SetFontCollection(_fonts, rg); l.SetFontWeight(w < FontWeight.Normal ? FontWeight.Light : w, rg); i = j; }
+        // Devanagari goes to Anek when loaded, otherwise falls back cleanly to system Nirmala UI.
+        if (_fonts.FontFamilyCount > 0) for (int i = 0; i < text.Length;) { if (text[i] is < '\u0900' or > '\u097F') { i++; continue; } int j = i; while (j < text.Length && (text[j] is >= '\u0900' and <= '\u097F' or ' ' or '\u200D' or '\u200C')) j++; var rg = new TextRange((uint)i, (uint)(j - i)); l.SetFontFamilyName(_anek, rg); l.SetFontCollection(_fonts, rg); l.SetFontWeight(w < FontWeight.Normal ? FontWeight.Light : w, rg); i = j; }
         return (l, sz, line);
     }
 

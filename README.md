@@ -13,9 +13,9 @@
 
 <h3><img src="assets/svg/icons/bolt.svg" width="20" height="20" align="absmiddle" alt=""/> A next-generation Ben 10 Omnitrix &amp; Ultimatrix themed personal AI desktop assistant for Windows — engineered to run smoothly from low-end PCs to high-end gaming rigs.</h3>
 
-<img src="assets/svg/icons/download.svg" width="16" height="16" align="absmiddle" alt=""/> [**Download Latest Release**](https://github.com/mushfiqtaowhid/jarvis-ben10-themed/releases/latest) ·
+<img src="assets/svg/icons/download.svg" width="16" height="16" align="absmiddle" alt=""/> [**Download Setup `.exe`**](https://github.com/mushfiqtaowhid/jarvis-ben10-themed/releases/latest) ·
+<img src="assets/svg/icons/bulb.svg" width="16" height="16" align="absmiddle" alt=""/> [**Full Setup Guide**](GUIDE.md) ·
 <img src="assets/svg/icons/package.svg" width="16" height="16" align="absmiddle" alt=""/> [**Packages &amp; Builds**](https://github.com/mushfiqtaowhid/jarvis-ben10-themed/actions) ·
-<img src="assets/svg/icons/wrench.svg" width="16" height="16" align="absmiddle" alt=""/> [**Quick Setup**](#-quick-start-on-windows) ·
 <img src="assets/svg/icons/keyboard.svg" width="16" height="16" align="absmiddle" alt=""/> [**Hotkeys**](#-hotkeys) ·
 <img src="assets/svg/icons/bug.svg" width="16" height="16" align="absmiddle" alt=""/> [**Report Issue**](https://github.com/mushfiqtaowhid/jarvis-ben10-themed/issues)
 
