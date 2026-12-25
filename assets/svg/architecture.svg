@@ -2,33 +2,64 @@
   <rect width="1000" height="175" rx="14" fill="#020904" stroke="#19fa42" stroke-opacity="0.3" stroke-width="1.5"/>
   <text x="500" y="30" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="4" fill="#75ff8f">END-TO-END PIPELINE · JARVIS 10</text>
   <g font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">
-    <!-- Node 1 -->
-    <rect x="28" y="54" width="154" height="86" rx="10" fill="#08210f" stroke="#19fa42" stroke-width="1.6"/>
-    <text x="105" y="88" font-size="14" font-weight="800" fill="#eaffed">🎙️ INPUT</text>
-    <text x="105" y="110" font-size="11.5" fill="#9ef7b0">Voice · Hotkey · Text</text>
-    <!-- Arrow -->
-    <path d="M188 97 L218 97" stroke="#5cff1a" stroke-width="2.5" marker-end="url(#a)"/>
-    <!-- Node 2 -->
-    <rect x="224" y="54" width="154" height="86" rx="10" fill="#08210f" stroke="#19fa42" stroke-width="1.6"/>
-    <text x="301" y="88" font-size="14" font-weight="800" fill="#eaffed">⚡ ROUTER</text>
-    <text x="301" y="110" font-size="11.5" fill="#9ef7b0">Fast Intents (&lt;50ms)</text>
-    <!-- Arrow -->
-    <path d="M384 97 L414 97" stroke="#5cff1a" stroke-width="2.5"/>
-    <!-- Node 3 -->
-    <rect x="420" y="54" width="160" height="86" rx="10" fill="#0c2f15" stroke="#5cff1a" stroke-width="2"/>
-    <text x="500" y="88" font-size="14" font-weight="800" fill="#5cff1a">🧠 AI CORTEX</text>
-    <text x="500" y="110" font-size="11.5" fill="#d9ffe0">Cloud or Local LLM</text>
-    <!-- Arrow -->
-    <path d="M586 97 L616 97" stroke="#5cff1a" stroke-width="2.5"/>
-    <!-- Node 4 -->
-    <rect x="622" y="54" width="154" height="86" rx="10" fill="#08210f" stroke="#19fa42" stroke-width="1.6"/>
-    <text x="699" y="88" font-size="14" font-weight="800" fill="#eaffed">🛡️ GUARDIAN</text>
-    <text x="699" y="110" font-size="11.5" fill="#9ef7b0">Confirm · Audit Log</text>
-    <!-- Arrow -->
-    <path d="M782 97 L812 97" stroke="#5cff1a" stroke-width="2.5"/>
-    <!-- Node 5 -->
-    <rect x="818" y="54" width="154" height="86" rx="10" fill="#08210f" stroke="#19fa42" stroke-width="1.6"/>
-    <text x="895" y="88" font-size="14" font-weight="800" fill="#eaffed">🟢 HUD CORE</text>
-    <text x="895" y="110" font-size="11.5" fill="#9ef7b0">Ultimatrix Overlay</text>
+    <!-- Node 1: INPUT (custom mic vector) -->
+    <rect x="28" y="54" width="154" height="88" rx="10" fill="#08210f" stroke="#19fa42" stroke-width="1.6"/>
+    <g transform="translate(93,65)" fill="none">
+      <rect x="8.5" y="2" width="7" height="11" rx="3.5" fill="#19fa42" fill-opacity="0.25" stroke="#5cff1a" stroke-width="1.5"/>
+      <path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3m-3 0h6" stroke="#19fa42" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <text x="105" y="106" font-size="14" font-weight="800" fill="#eaffed">INPUT</text>
+    <text x="105" y="126" font-size="11.5" fill="#9ef7b0">Voice · Hotkey · Text</text>
+
+    <path d="M188 98 L218 98" stroke="#5cff1a" stroke-width="2.5"/>
+    <polygon points="218,93 224,98 218,103" fill="#5cff1a"/>
+
+    <!-- Node 2: ROUTER (custom bolt vector) -->
+    <rect x="224" y="54" width="154" height="88" rx="10" fill="#08210f" stroke="#19fa42" stroke-width="1.6"/>
+    <g transform="translate(289,65)" fill="none">
+      <path d="M13 2L5 12h7l-1 10 8-10h-7l1-10z" fill="#5cff1a" fill-opacity="0.25" stroke="#5cff1a" stroke-width="1.5" stroke-linejoin="round"/>
+    </g>
+    <text x="301" y="106" font-size="14" font-weight="800" fill="#eaffed">ROUTER</text>
+    <text x="301" y="126" font-size="11.5" fill="#9ef7b0">Fast Intents (&lt;50ms)</text>
+
+    <path d="M384 98 L414 98" stroke="#5cff1a" stroke-width="2.5"/>
+    <polygon points="414,93 420,98 414,103" fill="#5cff1a"/>
+
+    <!-- Node 3: AI CORTEX (custom neural vector) -->
+    <rect x="420" y="54" width="160" height="88" rx="10" fill="#0c2f15" stroke="#5cff1a" stroke-width="2"/>
+    <g transform="translate(488,65)" fill="none">
+      <circle cx="12" cy="12" r="8" stroke="#5cff1a" stroke-width="1.5" fill="#19fa42" fill-opacity="0.16"/>
+      <circle cx="9" cy="10" r="1.4" fill="#eaffed"/>
+      <circle cx="15" cy="10" r="1.4" fill="#eaffed"/>
+      <circle cx="12" cy="15.2" r="1.4" fill="#eaffed"/>
+      <path d="M9 10h6M9 10l3 5.2M15 10l-3 5.2" stroke="#5cff1a" stroke-width="1.1"/>
+    </g>
+    <text x="500" y="106" font-size="14" font-weight="800" fill="#5cff1a">AI CORTEX</text>
+    <text x="500" y="126" font-size="11.5" fill="#d9ffe0">Cloud or Local LLM</text>
+
+    <path d="M586 98 L616 98" stroke="#5cff1a" stroke-width="2.5"/>
+    <polygon points="616,93 622,98 616,103" fill="#5cff1a"/>
+
+    <!-- Node 4: GUARDIAN (custom shield vector) -->
+    <rect x="622" y="54" width="154" height="88" rx="10" fill="#08210f" stroke="#19fa42" stroke-width="1.6"/>
+    <g transform="translate(687,65)" fill="none">
+      <path d="M12 3l7 2.6v5.4c0 4.2-2.9 7.2-7 8.4-4.1-1.2-7-4.2-7-8.4V5.6L12 3z" fill="#19fa42" fill-opacity="0.18" stroke="#19fa42" stroke-width="1.5"/>
+      <path d="M9.2 11.6l2 2 3.8-4" stroke="#5cff1a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="699" y="106" font-size="14" font-weight="800" fill="#eaffed">GUARDIAN</text>
+    <text x="699" y="126" font-size="11.5" fill="#9ef7b0">Confirm · Audit Log</text>
+
+    <path d="M782 98 L812 98" stroke="#5cff1a" stroke-width="2.5"/>
+    <polygon points="812,93 818,98 812,103" fill="#5cff1a"/>
+
+    <!-- Node 5: HUD CORE (custom Omnitrix dial vector) -->
+    <rect x="818" y="54" width="154" height="88" rx="10" fill="#08210f" stroke="#19fa42" stroke-width="1.6"/>
+    <g transform="translate(883,65)">
+      <circle cx="12" cy="12" r="8.5" fill="#19fa42" fill-opacity="0.28" stroke="#5cff1a" stroke-width="1.6"/>
+      <polygon points="6.2,6.8 11.2,12 6.2,17.2" fill="#050c07"/>
+      <polygon points="17.8,6.8 12.8,12 17.8,17.2" fill="#050c07"/>
+    </g>
+    <text x="895" y="106" font-size="14" font-weight="800" fill="#eaffed">HUD CORE</text>
+    <text x="895" y="126" font-size="11.5" fill="#9ef7b0">Ultimatrix Overlay</text>
   </g>
 </svg>
