@@ -58,10 +58,11 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
         run: |
           mkdir -p dist
           cp artifacts/release-x64/*.zip artifacts/release-x86/*.zip dist/
           cat artifacts/release-x64/SHA256-x64.txt artifacts/release-x86/SHA256-x86.txt > dist/SHA256SUMS.txt
           TAG="${GITHUB_REF_NAME}"
           if [[ "$TAG" != v* ]]; then TAG="v1.0.0"; fi
-          gh release upload "$TAG" dist/* --clobber || gh release create "$TAG" dist/* --title "Jarvis 10 $TAG — Omnitrix & Ultimatrix Edition" --generate-notes
+          gh release upload "$TAG" dist/* --repo "$GH_REPO" --clobber || gh release create "$TAG" dist/* --repo "$GH_REPO" --title "Jarvis 10 $TAG — Omnitrix & Ultimatrix Edition" --generate-notes
