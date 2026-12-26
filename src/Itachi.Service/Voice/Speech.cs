@@ -85,7 +85,7 @@ public sealed class Whisper(Settings settings) : IDisposable
     static string Exe => Path.Combine(Paths.Models, "bin", "whisper", "Release", "whisper-server.exe"); static string Model => Path.Combine(Paths.Models, "asr", "ggml-large-v3-turbo-q5_0.bin");
     public static bool Installed => File.Exists(Exe) && File.Exists(Model); public bool Running => _p is { HasExited: false };
     // Names the model would otherwise mishear. It is a hint to the recogniser, nothing more.
-    string Hint => "ITACHI, GitHub, Blender, OBS, YouTube, thumbnail, sponsor, render, script. " + settings.Get("voice.words", "");
+    string Hint => "Jarvis 10, Jarvis, GitHub, Blender, OBS, YouTube, thumbnail, sponsor, render, script. " + settings.Get("voice.words", "");
 
     public async Task Ready(CancellationToken c = default)
     {
@@ -105,16 +105,15 @@ public sealed class Whisper(Settings settings) : IDisposable
     public async Task<Heard> Read(float[] s, CancellationToken c = default)
     {
         var w = Stopwatch.StartNew(); await Ready(c); var (t, l) = await Once(s, "auto", c);
-        // Hindi is often taken for Urdu or a neighbour; this owner speaks English, Hindi and a mix of both.
-        if (l is not ("en" or "english" or "hi" or "hindi")) (t, l) = await Once(s, "hi", c);
-        _used = Environment.TickCount64; return new(Tidy(t), l.StartsWith("hi") ? "hi" : "en", w.Elapsed.TotalMilliseconds);
+        _used = Environment.TickCount64;
+        var norm = string.IsNullOrWhiteSpace(l) ? "en" : l.Trim().ToLowerInvariant();
+        return new(Tidy(t), norm, w.Elapsed.TotalMilliseconds);
     }
-    /// <summary>What was said and when, for subtitles.</summary>
+    /// <summary>What was said and when, for subtitles (supports all languages via Whisper auto-detect).</summary>
     public async Task<List<Itachi.Service.Line>> Timed(float[] s, CancellationToken c = default)
     {
-        await Ready(c); var d = await Send(s, "auto", c); var l = d.Str("detected_language") ?? d.Str("language") ?? "en"; if (l is not ("en" or "english" or "hi" or "hindi")) d = await Send(s, "hi", c); _used = Environment.TickCount64;
+        await Ready(c); var d = await Send(s, "auto", c); _used = Environment.TickCount64;
         if (!d.TryGetProperty("segments", out var g)) return []; var made = new List<Itachi.Service.Line>();
-        // A segment that doesn't begin with a space continues the word before it, so the two belong together.
         foreach (var x in g.EnumerateArray()) { var t = x.Str("text") ?? ""; if (made.Count > 0 && t.Length > 0 && !char.IsWhiteSpace(t[0])) made[^1] = made[^1] with { To = x.Num("end") ?? made[^1].To, Text = made[^1].Text + t }; else made.Add(new(x.Num("start") ?? 0, x.Num("end") ?? 0, t)); }
         return [.. made.Select(x => x with { Text = Tidy(x.Text) }).Where(x => x.Text.Length > 0)];
     }
@@ -127,12 +126,12 @@ public sealed class Whisper(Settings settings) : IDisposable
         using var f = new MultipartFormDataContent(); var b = new ByteArrayContent(Wav.Bytes(s, Mic.Rate)); b.Headers.ContentType = new MediaTypeHeaderValue("audio/wav"); f.Add(b, "file", "a.wav"); f.Add(new StringContent("verbose_json"), "response_format"); f.Add(new StringContent(lang), "language"); f.Add(new StringContent("0.0"), "temperature"); f.Add(new StringContent(Hint), "prompt");
         using var r = await _http.PostAsync($"http://127.0.0.1:{_port}/inference", f, c); r.EnsureSuccessStatusCode(); return Json.Read<JsonElement>(await r.Content.ReadAsStringAsync(c));
     }
-    /// <summary>Drops the phrases Whisper invents from silence, and repairs the ways it spells the name.</summary>
+    /// <summary>Drops silence hallucinations and repairs common ways speech recognizers spell Jarvis 10.</summary>
     public static string Tidy(string t)
     {
-        t = Regex.Replace(t, @"\[[^\]]*\]|\([^)]*\)|♪", "").ReplaceLineEndings(" "); t = Regex.Replace(t, @"\s+", " ").Trim(); if (Regex.IsMatch(t, @"^(thank you( for watching| very much)?|thanks for watching|bye|you|\.+|please subscribe.*|subtitles by.*|धन्यवाद|सब्सक्राइब.*)[.! ।]*$", RegexOptions.IgnoreCase)) return "";
-        t = Regex.Replace(t, @"\b(j[ae]r?[vw][iae]s|jarviz|jarvish)\b|जार?्?विस|जार्विस|जारविस|जाविस", "Jarvis", RegexOptions.IgnoreCase);
-        return Regex.Replace(t, @"\b(it+[aā]+[ck]?h?[iey]+|etachi|hitachi|a?tachi|ittaki|itatchi)\b|इटाची|इताची|इट्टाची|ईटाची", "ITACHI", RegexOptions.IgnoreCase);
+        t = Regex.Replace(t, @"\[[^\]]*\]|\([^)]*\)|♪", "").ReplaceLineEndings(" "); t = Regex.Replace(t, @"\s+", " ").Trim();
+        if (Regex.IsMatch(t, @"^(thank you( for watching| very much)?|thanks for watching|bye|you|\.+|please subscribe.*|subtitles by.*|धन्यवाद|सब्सक्राइब.*)[.! ।]*$", RegexOptions.IgnoreCase)) return "";
+        return Regex.Replace(t, @"\b(j[ae]r?[vw][iae]s(\s*(10|ten))?|jarviz|jarvish)\b|जार?्?विस|जार्विस|जारविस|जाविस|জারভিস(\s*(১০|10))?", "Jarvis", RegexOptions.IgnoreCase);
     }
     public void Trim(TimeSpan idle) { if (Running && Environment.TickCount64 - _used > idle.TotalMilliseconds) Stop(); }
     public void Stop() { var p = _p; _p = null; if (p is { HasExited: false }) { p.Kill(); p.WaitForExit(3000); } p?.Dispose(); }
@@ -189,13 +188,18 @@ public sealed class LocalVoice(Settings settings) : ITalk, IDisposable
     public void Dispose() => _t?.Dispose();
 }
 
-/// <summary>Windows' built-in speech. Only for emergencies, and always announced as a fallback.</summary>
+/// <summary>Windows' built-in speech synthesis — matches any installed voice for the user's detected language.</summary>
 public sealed class WindowsVoice : ITalk
 {
     public string Id => "windows"; public bool Available => true;
     public async IAsyncEnumerable<float[]> Speak(string text, string lang, [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken c)
     {
-        using var s = new Windows.Media.SpeechSynthesis.SpeechSynthesizer(); var v = Windows.Media.SpeechSynthesis.SpeechSynthesizer.AllVoices.FirstOrDefault(x => x.Language.StartsWith(lang == "hi" ? "hi" : "en", StringComparison.OrdinalIgnoreCase)); if (v != null) s.Voice = v;
+        using var s = new Windows.Media.SpeechSynthesis.SpeechSynthesizer();
+        var code = string.IsNullOrWhiteSpace(lang) || lang == "hinglish" ? "en" : lang.Trim().ToLowerInvariant();
+        var all = Windows.Media.SpeechSynthesis.SpeechSynthesizer.AllVoices;
+        var v = all.FirstOrDefault(x => x.Language.StartsWith(code, StringComparison.OrdinalIgnoreCase))
+             ?? all.FirstOrDefault(x => x.Language.StartsWith("en", StringComparison.OrdinalIgnoreCase));
+        if (v != null) s.Voice = v;
         using var o = await s.SynthesizeTextToStreamAsync(text); using var m = new MemoryStream(); await o.AsStreamForRead().CopyToAsync(m, c); var f = Path.GetTempFileName(); try { await File.WriteAllBytesAsync(f, m.ToArray(), c); var (a, r) = Wav.Read(f); yield return Wav.Resample(a, r, Speaker.Rate); } finally { File.Delete(f); }
     }
 }

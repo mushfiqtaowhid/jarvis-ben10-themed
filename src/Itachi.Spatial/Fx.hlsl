@@ -70,17 +70,27 @@ float4 ps_glass(I i) : SV_Target
     return o * in_ * col.a;
 }
 
-// ---- Words -------------------------------------------------------------------------------------------------------------
+// ---- Words (crisp mip-0 sampling — fixes horizontal stripe tearing on Windows D3D11/WARP drivers) ----------------------
 float4 ps_text(I i) : SV_Target
 {
-    float2 t = i.t; float f = a.x * 1.35 - t.x; float on = saturate(f / .22); float lag = (1 - on) * (1 - on);
-    if (a.z > 0) { float band = floor(t.y * 14); float k = (hash(float2(band, floor(scr.z * 24))) - .5) * a.z; t.x += k * .10; }
-    float4 x = tex.SampleBias(lin, t + float2(0, lag * .10), -.6); if (a.z > 0) { x.r = tex.Sample(lin, t + float2(.006 * a.z, 0)).r; x.b = tex.Sample(lin, t - float2(.006 * a.z, 0)).b; }
-    float sh = max(tex.SampleLevel(lin, t, 3.2).a, tex.SampleLevel(lin, t, 4.2).a * .9) * a.y;
+    float2 t = i.t;
+    float f = a.x * 1.35 - t.x;
+    float on = saturate(f / .22);
+    float4 x = tex.SampleLevel(lin, t, 0);
+    float2 px = 1.0 / max(b.xy, float2(1.0, 1.0));
+    float sh = (
+        tex.SampleLevel(lin, t + float2( 1.5,  1.5) * px, 0).a +
+        tex.SampleLevel(lin, t + float2(-1.5,  1.5) * px, 0).a +
+        tex.SampleLevel(lin, t + float2( 1.5, -1.5) * px, 0).a +
+        tex.SampleLevel(lin, t + float2(-1.5, -1.5) * px, 0).a
+    ) * .25 * a.y;
     float3 warmShift = mood.z > .5 ? float3(1, .84, .82) : float3(.86, 1, .80);
     float3 hue = lerp(col.rgb, warmShift, mood.x * saturate((col.g - col.r) * 2.5));
-    float4 o = x * float4(hue, 1); o.rgb += x.a * accent() * smoothstep(.16, 0, abs(f - .06)) * a.w * 1.6;
-    sh = saturate(sh * 1.1); o = o + float4(VOID * sh, sh) * (1 - o.a); return o * on * col.a;
+    float4 o = x * float4(hue, 1);
+    o.rgb += x.a * accent() * smoothstep(.16, 0, abs(f - .06)) * a.w * 1.2;
+    sh = saturate(sh * 1.15);
+    o = o + float4(VOID * sh, sh) * (1 - o.a);
+    return o * on * col.a;
 }
 
 // ---- Pictures: slices slide together with an emerald seam --------------------------------------------------------------

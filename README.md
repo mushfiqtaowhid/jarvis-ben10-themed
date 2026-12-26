@@ -36,6 +36,8 @@
 | <img src="assets/svg/icons/cpu.svg" width="18" height="18" align="absmiddle" alt=""/> **PC Automation & Safety** | Opens apps & files, controls media, assists across windows, logs every action, asks permission before destructive actions, and includes an instant **Emergency Stop**. |
 | <img src="assets/svg/icons/plug.svg" width="18" height="18" align="absmiddle" alt=""/> **Bring Your Own AI** | Works with **Gemini**, **OpenAI (ChatGPT)**, **Claude**, **Groq**, **OpenRouter**, **Ollama / LM Studio**, or local GPU models. |
 | <img src="assets/svg/icons/rocket.svg" width="18" height="18" align="absmiddle" alt=""/> **Every Windows PC Supported** | Runs on **Windows 10 (1809+) & Windows 11**, **64-bit (`x64`) & 32-bit (`x86`)**, with automatic hardware tiering and **WARP software Direct3D fallback**. |
+| <img src="assets/svg/icons/globe.svg" width="18" height="18" align="absmiddle" alt=""/> **All Languages Worldwide** | Understands and responds in **every language on Earth** — English, Bengali/Bangla, Hindi, Hinglish, Urdu, Arabic, Spanish, French, German, Chinese, Japanese, Korean, and more. |
+| <img src="assets/svg/icons/update.svg" width="18" height="18" align="absmiddle" alt=""/> **Built-in Auto-Updater** | Checks GitHub Releases for newer **Jarvis 10** versions with one click inside *Settings → About → Check for updates*. |
 
 <br/>
 
@@ -143,11 +145,23 @@ Automated Windows builds are generated for every push and tagged release via Git
 
 <img src="assets/svg/divider.svg" width="100%" alt="divider"/>
 
-## <img src="assets/svg/icons/code.svg" width="22" height="22" align="absmiddle" alt=""/> Author &amp; License
+## <img src="assets/svg/icons/rocket.svg" width="22" height="22" align="absmiddle" alt=""/> Coming Soon — Cross-Platform
+
+| Platform | Icon | Status |
+|---|---|---|
+| **Android** | <img src="assets/svg/icons/android.svg" width="18" height="18" align="absmiddle" alt=""/> Native companion app | Coming Soon |
+| **iOS** | <img src="assets/svg/icons/apple.svg" width="18" height="18" align="absmiddle" alt=""/> iPhone &amp; iPad companion app | Coming Soon |
+| **Web-Based** | <img src="assets/svg/icons/globe.svg" width="18" height="18" align="absmiddle" alt=""/> Browser cockpit (any OS) | Coming Soon |
+
+<br/>
+
+<img src="assets/svg/divider.svg" width="100%" alt="divider"/>
+
+## <img src="assets/svg/icons/code.svg" width="22" height="22" align="absmiddle" alt=""/> Author, Portfolio &amp; License
 
 <div align="center">
 
-Created with <img src="assets/svg/icons/heart.svg" width="16" height="16" align="absmiddle" alt="green heart"/> by [**@mushfiqtaowhid**](https://github.com/mushfiqtaowhid)
+Created with <img src="assets/svg/icons/heart.svg" width="16" height="16" align="absmiddle" alt="green heart"/> by [**@mushfiqtaowhid**](https://github.com/mushfiqtaowhid) · <img src="assets/svg/icons/portfolio.svg" width="16" height="16" align="absmiddle" alt=""/> Portfolio: [**mushfiqtaowhid.cv**](https://mushfiqtaowhid.cv)
 
 Licensed under the [**MIT License**](LICENSE) · See [**NOTICE.md**](NOTICE.md) for trademark info.
 

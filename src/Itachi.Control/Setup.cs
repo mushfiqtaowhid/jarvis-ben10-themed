@@ -110,7 +110,30 @@ sealed partial class Window_
 
     Task About()
     {
-        Put(Row("Jarvis 10", "Ben 10 Omnitrix & Ultimatrix personal AI assistant for Windows by mushfiqtaowhid. Free and open source under the MIT licence.", Text(typeof(Window_).Assembly.GetName().Version!.ToString(3), 16, Mist)), Row("Your data", "Memory, tasks, keys and logs. It stays on this PC.", Do("Open the folder", () => { Process.Start(new ProcessStartInfo("explorer.exe") { ArgumentList = { Paths.Data }, UseShellExecute = false })?.Dispose(); return Task.CompletedTask; })), Row("Dedicated Guide", "Installation, requirements, startup & troubleshooting.", Do("Open the guide", () => { Guide("GUIDE.md"); return Task.CompletedTask; })), Row("Connecting accounts", "Google, GitHub, your phone.", Do("Open the guide", () => { Guide("INTEGRATIONS.md"); return Task.CompletedTask; })), Row("Security", "What I may do, and what leaves this PC.", Do("Open the guide", () => { Guide("SECURITY.md"); return Task.CompletedTask; })), Row("Licences", "The other people's work I'm built on.", Do("Open the list", () => { Guide("THIRD_PARTY_LICENSES.md"); return Task.CompletedTask; })));
-        Put(Text("Created by @mushfiqtaowhid. Unofficial Ben 10 fan project — not affiliated with Cartoon Network or Warner Bros. Discovery.", 15, Mist).Gap(t: 24)); return Task.CompletedTask;
+        Put(
+            Row("Jarvis 10", "Ben 10 Omnitrix & Ultimatrix personal AI assistant for Windows 10 & 11 (all languages). Free and open source under the MIT licence.", Text(typeof(Window_).Assembly.GetName().Version!.ToString(3), 16, Mist)),
+            Row("Updates", "Check GitHub Releases for a newer version of Jarvis 10.", Do("Check for updates", async () =>
+            {
+                Say?.Invoke("Checking GitHub for updates…");
+                var u = await AutoUpdater.CheckAsync();
+                if (u.HasUpdate)
+                {
+                    Say?.Invoke($"Update available: v{u.LatestVersion} (you have v{u.CurrentVersion}). Opening release page…");
+                    Web(u.ReleaseUrl);
+                }
+                else
+                {
+                    Say?.Invoke($"Jarvis 10 v{u.CurrentVersion} is up to date.");
+                }
+            })),
+            Row("Portfolio & Creator", "Created by @mushfiqtaowhid", Link("mushfiqtaowhid.cv", "https://mushfiqtaowhid.cv")),
+            Row("Your data", "Memory, tasks, keys and logs. It stays on this PC.", Do("Open the folder", () => { Process.Start(new ProcessStartInfo("explorer.exe") { ArgumentList = { Paths.Data }, UseShellExecute = false })?.Dispose(); return Task.CompletedTask; })),
+            Row("Dedicated Guide", "Installation, requirements, startup & troubleshooting.", Do("Open the guide", () => { Guide("GUIDE.md"); return Task.CompletedTask; })),
+            Row("Connecting accounts", "Google, GitHub, your phone.", Do("Open the guide", () => { Guide("INTEGRATIONS.md"); return Task.CompletedTask; })),
+            Row("Security", "What I may do, and what leaves this PC.", Do("Open the guide", () => { Guide("SECURITY.md"); return Task.CompletedTask; })),
+            Row("Licences", "The other people's work I'm built on.", Do("Open the list", () => { Guide("THIRD_PARTY_LICENSES.md"); return Task.CompletedTask; }))
+        );
+        Put(Text("Created by @mushfiqtaowhid · https://mushfiqtaowhid.cv — Unofficial Ben 10 fan project.", 15, Mist).Gap(t: 24));
+        return Task.CompletedTask;
     }
 }

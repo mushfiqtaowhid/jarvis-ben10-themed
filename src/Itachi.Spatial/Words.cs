@@ -78,14 +78,17 @@ public sealed class Words : IDisposable
 
     (ID3D11Texture2D, ID3D11ShaderResourceView) Canvas(int w, int h, Action<ID2D1DeviceContext> paint)
     {
-        var t = _e.D.CreateTexture2D(new Texture2DDescription(Format.B8G8R8A8_UNorm, (uint)w, (uint)h, 1, 0, BindFlags.RenderTarget | BindFlags.ShaderResource, miscFlags: ResourceOptionFlags.GenerateMips)); var v = _e.D.CreateShaderResourceView(t);
-        using (var one = _e.D.CreateTexture2D(new Texture2DDescription(Format.B8G8R8A8_UNorm, (uint)w, (uint)h, 1, 1, BindFlags.RenderTarget)))
+        var t = _e.D.CreateTexture2D(new Texture2DDescription(Format.B8G8R8A8_UNorm, (uint)Math.Max(1, w), (uint)Math.Max(1, h), 1, 1, BindFlags.RenderTarget | BindFlags.ShaderResource));
+        var v = _e.D.CreateShaderResourceView(t);
+        using (var s = t.QueryInterface<IDXGISurface>())
+        using (var bmp = _dc.CreateBitmapFromDxgiSurface(s, new BitmapProperties1(new Vortice.DCommon.PixelFormat(Format.B8G8R8A8_UNorm, Vortice.DCommon.AlphaMode.Premultiplied), 96, 96, BitmapOptions.Target | BitmapOptions.CannotDraw)))
         {
-            using (var s = one.QueryInterface<IDXGISurface>()) using (var bmp = _dc.CreateBitmapFromDxgiSurface(s, new BitmapProperties1(new Vortice.DCommon.PixelFormat(Format.B8G8R8A8_UNorm, Vortice.DCommon.AlphaMode.Premultiplied), 96, 96, BitmapOptions.Target | BitmapOptions.CannotDraw)))
-            { _dc.Target = bmp; _dc.BeginDraw(); _dc.Clear(new Color4(0, 0, 0, 0)); _dc.TextAntialiasMode = Vortice.Direct2D1.TextAntialiasMode.Grayscale; paint(_dc); _dc.EndDraw().CheckError(); _dc.Target = null; }
-            _e.D.ImmediateContext.CopySubresourceRegion(t, 0, 0, 0, 0, one, 0);
+            _dc.Target = bmp; _dc.BeginDraw(); _dc.Clear(new Color4(0, 0, 0, 0));
+            _dc.TextAntialiasMode = Vortice.Direct2D1.TextAntialiasMode.Grayscale;
+            paint(_dc);
+            _dc.EndDraw().CheckError(); _dc.Target = null;
         }
-        _e.Mips(v); return (t, v);
+        return (t, v);
     }
 
     /// <summary>A picture cropped to fill the given shape. Faces sit high in portraits, so the crop favours the top.</summary>

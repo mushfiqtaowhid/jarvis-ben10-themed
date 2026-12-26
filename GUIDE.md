@@ -116,5 +116,5 @@ Jarvis 10 creates a standard user shortcut in your Windows Startup folder (`%APP
 <br/>
 
 <div align="center">
-  Created with <img src="assets/svg/icons/heart.svg" width="16" height="16" align="absmiddle" alt=""/> by [**@mushfiqtaowhid**](https://github.com/mushfiqtaowhid)
+  Created with <img src="assets/svg/icons/heart.svg" width="16" height="16" align="absmiddle" alt=""/> by [**@mushfiqtaowhid**](https://github.com/mushfiqtaowhid) · <img src="assets/svg/icons/portfolio.svg" width="16" height="16" align="absmiddle" alt=""/> [**mushfiqtaowhid.cv**](https://mushfiqtaowhid.cv)
 </div>

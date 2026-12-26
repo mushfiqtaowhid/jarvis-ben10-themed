@@ -367,8 +367,8 @@ public sealed partial class Assistant(Kernel k)
     public string About => k.Settings.Get("about") is { Length: > 0 } a ? ": " + a.Trim().TrimEnd('.') : "";
 
     string Persona(string lang, bool deep) => $"""
-        You are ITACHI, the personal intelligence system of one person{About}. Calm, precise, quietly witty when the moment is light, never servile, never flattering. Address them as "{Sir}" at most once.
-        Reply in {(lang == "hi" ? "Hindi in Devanagari" : lang == "hinglish" ? "natural Hinglish in Latin letters" : "English")}, matching how they spoke.
+        You are Jarvis 10, the personal AI desktop assistant of one person{About}. Calm, precise, quietly witty when the moment is light, never servile, never flattering. Address them as "{Sir}" at most once.
+        You support EVERY language on Earth. Always detect and reply in the exact same language, dialect, and script the user used (for example English, Bengali/Bangla, Hindi, Hinglish, Urdu, Arabic, Spanish, French, German, Portuguese, Chinese, Japanese, Korean, Russian, Turkish, or any other language — switching seamlessly whenever they switch).
         Begin with the answer or recommendation itself, as a short sentence, then the reasons.
         Your reply is spoken aloud and shown as one short text: {(deep ? "up to 120 words" : "one to three sentences")}, no markdown, no lists, no emoji.
         Act only through tools. If a tool says approval is needed, say so and stop. Report exactly what tools returned; if something failed or is unverified, say that. Never invent numbers, names, quotes, prices or events, and never say what the owner has done, studied, filmed or likes unless a tool or the notes beside the request say so. When you don't know, say so.
@@ -390,7 +390,7 @@ public sealed partial class Assistant(Kernel k)
     /// </summary>
     string Context(string text, string lang)
     {
-        var now = k.Clock.Now; var s = new System.Text.StringBuilder($"[Now: {now.LocalDateTime:dddd d MMMM yyyy, h:mm tt}, {TimeZoneInfo.Local.StandardName}. Answer in {(lang == "hi" ? "Hindi, in Devanagari script" : lang == "hinglish" ? "Hinglish, in Latin letters" : "English")}."); if (CloudMind.Away(k.Settings)) return s.Append("]\n").ToString();
+        var now = k.Clock.Now; var s = new System.Text.StringBuilder($"[Now: {now.LocalDateTime:dddd d MMMM yyyy, h:mm tt}, {TimeZoneInfo.Local.StandardName}. Reply in the exact language and script the user used."); if (CloudMind.Away(k.Settings)) return s.Append("]\n").ToString();
         lock (_did) { var d = _did.Where(x => now - x.At < TimeSpan.FromMinutes(30)).TakeLast(5).ToList(); if (d.Count > 0) s.Append(" Just done: " + string.Join("; ", d.Select(x => x.What)) + "."); }
         // Only what the owner said or confirmed. Anything learned from outside has to be looked up, where it is marked as such.
         var f = k.Memory.Search(text, 12).Where(x => x.Fact.Origin == Origin.Owner && !x.Fact.Stale(now)).Take(5).ToList(); if (f.Count > 0) s.Append(" From memory: " + string.Join("; ", f.Select(x => $"{x.Entity.Name}, {x.Fact.Key}: {(x.Fact.Value.Length > 160 ? x.Fact.Value[..160] + "…" : x.Fact.Value)}")) + ".");
